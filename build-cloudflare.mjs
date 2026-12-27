@@ -8,10 +8,14 @@ const html = await readFile('index.html','utf8');
 const files = [...new Set([...html.matchAll(/assets\/[\w-]+\.(?:png|svg|jpg|webp)/g)].map(m=>m[0]))];
 for (const name of files) await copyFile(name,out+'/'+name);
 const script = `
+  const apiUrl = location.hostname.endsWith('.github.io')
+    ? 'https://dr-raksha-physio.pages.dev/api/enquiry'
+    : '/api/enquiry';
+  form.action = apiUrl;
   const enquiryFields = form.querySelector('fieldset');
   const availability = async () => {
     try {
-      const response = await fetch('/api/enquiry',{cache:'no-store'});
+      const response = await fetch(apiUrl,{cache:'no-store'});
       if (response.ok && (await response.json()).ready === true) {
         enquiryFields.disabled = false;
         feedback.textContent = '';

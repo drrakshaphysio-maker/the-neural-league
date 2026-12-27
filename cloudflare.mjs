@@ -59,16 +59,33 @@ export function validate(data) {
   if(fields.name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) return fields;
 }
 
-const reply = (data,status=200) => Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+const allowedOrigins = new Set([
+  'https://drrakshaphysio-maker.github.io',
+  'https://dr-raksha-physio.pages.dev'
+]);
+const reply = (data,status=200,origin) => Response.json(data,{status,headers:{
+  'Cache-Control':'no-store',
+  ...(origin && allowedOrigins.has(origin)?{'Access-Control-Allow-Origin':origin,'Vary':'Origin'}:{})
+}});
 export default {
   async fetch(request,env) {
     const url = new URL(request.url);
     if (url.pathname!=='/api/enquiry') return env.ASSETS.fetch(request);
+    const origin=request.headers.get('Origin');
+    if (request.method==='OPTIONS') {
+      if (!origin || (origin!==url.origin && !allowedOrigins.has(origin))) return reply({sent:false},403,origin);
+      return new Response(null,{status:204,headers:{
+        'Access-Control-Allow-Origin':origin,
+        'Access-Control-Allow-Methods':'GET, POST, OPTIONS',
+        'Access-Control-Allow-Headers':'Content-Type',
+        'Vary':'Origin'
+      }});
+    }
     const check = request.method==='GET';
-    if (!check && request.method!=='POST') return reply({sent:false},405);
+    if (!check && request.method!=='POST') return reply({sent:false},405,origin);
     let fields;
     if (!check) {
-      if (request.headers.get('Origin')!==url.origin) return reply({sent:false},403);
+      if (!origin || (origin!==url.origin && !allowedOrigins.has(origin))) return reply({sent:false},403,origin);
       if (request.headers.get('Content-Type')?.split(';')[0]!=='application/json') return reply({sent:false},415);
       const length = Number(request.headers.get('Content-Length'));
       if (!length || length>16384) return reply({sent:false},413);
@@ -77,9 +94,9 @@ export default {
     }
     try {
       await save(await googleToken(env.SHEETS_CREDENTIALS),fields);
-      return reply(check?{ready:true}:{sent:true});
+      return reply(check?{ready:true}:{sent:true},200,origin);
     } catch {
-      return reply(check?{ready:false}:{sent:false},503);
+      return reply(check?{ready:false}:{sent:false},503,origin);
     }
   }
 };
