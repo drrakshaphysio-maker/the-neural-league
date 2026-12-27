@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>The Neural League</title>
+  <rect width="64" height="64" rx="19" fill="#163f39"/>
+  <path d="M16 47V21C16 10 25 23 32 32S48 54 48 43V17" fill="none" stroke="#d8f0a6" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="16" cy="47" r="5.6" fill="#d8f0a6"/>
+  <circle cx="48" cy="17" r="5.6" fill="#d8f0a6"/>
+  <circle cx="33" cy="15.5" r="4.6" fill="#e7b695"/>
+</svg>

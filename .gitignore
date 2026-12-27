@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.json
+.env
+.wrangler/
+.dev.vars*
+dist/
+node_modules/
+.DS_Store
+.env.*
+*.pem
+*.key
+*.p12
+*.log

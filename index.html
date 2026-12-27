@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#164c45" />
+  <meta name="description" content="The Neural League offers a thoughtful approach to physiotherapy and rehabilitation focused on movement, recovery and confidence. Learn more and enquire about a consultation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Neural League | Physiotherapy & Rehabilitation" />
+  <meta property="og:description" content="Thoughtful physiotherapy. Personalised rehabilitation. A healthier way forward." />
+  <title>The Neural League — Physiotherapy & Rehabilitation</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/tnl-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:#163f39; --ink-deep:#133a36; --ink-900:#102c2a; --muted:#617770;
+      --mint:#ddefde; --mint-2:#ebf5e9; --surface:#f8faf6; --paper:#fffefa;
+      --line:#e0e8df; --light-line:rgba(255,255,255,.15); --lime:#d8f0a6;
+      --orange:#e7b695; --radius:24px; --wide:1216px;
+      --shadow:0 24px 60px rgba(16,51,44,.08);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:110px}
+    body{margin:0;background:var(--paper);color:var(--ink-900);font:16px/1.65 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+    img{display:block;width:100%}svg{display:block}::selection{background:var(--lime);color:var(--ink)}
+    :focus-visible{outline:3px solid #80b99c;outline-offset:4px}
+    .container{width:min(var(--wide),calc(100% - 64px));margin-inline:auto}
+    .skip-link{position:absolute;z-index:999;top:-100px;left:20px;background:#fff;padding:12px 18px;border-radius:12px}
+    .skip-link:focus{top:15px}
+    .topline{background:var(--ink);color:#d7ece1;text-align:center;font-size:12px;letter-spacing:.13em;font-weight:700;text-transform:uppercase;padding:9px 16px}
+    .topline span{color:var(--lime)}
+    .header{position:sticky;top:0;z-index:60;background:rgba(255,254,250,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(16,51,44,.07)}
+    .nav{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .brand{display:block;width:min(210px,60vw);flex-shrink:0}
+    .brand img{height:auto}
+    .nav-links{display:flex;align-items:center;gap:34px;margin-left:auto}
+    .nav-links a{font-size:13px;font-weight:700;color:#566a61;transition:color .2s}
+    .nav-links a:hover{color:#087264}
+    .nav-links .mobile-contact{display:none}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:12px;border:1px solid transparent;border-radius:100px;padding:15px 24px;font-size:13px;font-weight:800;line-height:1.15;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn svg{width:17px;height:17px;flex-shrink:0}
+    .btn-primary{color:#fff;background:var(--ink);box-shadow:0 10px 20px rgba(23,70,60,.12)}
+    .btn-primary:hover{background:#246c5e;box-shadow:0 14px 22px rgba(23,70,60,.2)}
+    .btn-secondary{color:var(--ink);background:#fff;border-color:#d6e0d6}
+    .btn-secondary:hover{background:var(--mint-2)}
+    .btn-light{color:var(--ink);background:var(--lime)}
+    .btn-light:hover{background:#ecffbd}
+    .mobile-toggle{display:none;background:#edf4ec;border:0;border-radius:12px;padding:10px;color:var(--ink)}
+    .mobile-toggle svg{width:23px;height:23px}
+    .hero{position:relative;overflow:hidden;padding:75px 0 97px;background:radial-gradient(ellipse 36% 51% at 98% 50%,rgba(222,237,219,.58),transparent 80%),var(--paper)}
+    .hero:before{content:'';position:absolute;left:-100px;bottom:-265px;width:470px;height:470px;border:1px solid #dceadb;border-radius:50%;pointer-events:none}
+    .hero-layout{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:58px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:#3c7667}
+    .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#6eb395;box-shadow:0 0 0 5px #e5f2e6}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:Manrope, sans-serif}
+    h1{font-size:clamp(48px,5.2vw,76px);letter-spacing:-.075em;line-height:1.12;font-weight:800;color:var(--ink);margin:30px 0 27px}
+    h1 em{font-style:normal;color:#76a58c}
+    .hero-description{max-width:520px;font-size:17px;line-height:1.85;color:#64766e;margin:0 0 34px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hero-note{display:flex;align-items:center;gap:12px;color:#76877e;font-size:12px;font-weight:700;margin-top:36px}
+    .hero-note svg{width:22px;height:22px;color:#539782}
+    .hero-gallery{position:relative;min-height:565px;padding:0 15px 32px 20px}
+    .hero-visual{height:555px;background:#d4e7d6 url('assets/hero-illustration.svg') center / cover no-repeat;border-radius:225px 225px 34px 34px;overflow:hidden;position:relative;isolation:isolate}
+    .hero-visual img{height:100%;object-fit:cover;object-position:center center;filter:saturate(.84);position:relative;z-index:1}
+    .hero-visual:after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 65%,rgba(16,66,51,.14))}
+    .hero-ring{position:absolute;z-index:-1;top:-28px;right:-20px;width:calc(100% - 45px);height:100%;border:1px solid #b3d7bd;border-radius:255px 255px 40px 40px}
+    .floating-info{position:absolute;bottom:3px;left:-23px;z-index:4;width:234px;background:#fffefa;box-shadow:0 18px 45px rgba(30,71,57,.14);border:1px solid #eef1e7;border-radius:18px;padding:17px;display:flex;align-items:center;gap:12px}
+    .floating-info .round-icon{width:49px;height:49px;border-radius:50%;background:#e3f0db;display:grid;place-items:center;flex-shrink:0;color:var(--ink)}
+    .floating-info .round-icon svg{height:26px;width:26px}
+    .floating-info strong{display:block;font-size:12px;font-weight:800;line-height:1.3}
+    .floating-info small{font-size:11px;color:#869187;line-height:1.5;display:block;margin-top:2px}
+    .round-stamp{position:absolute;top:65px;right:-34px;z-index:5;width:105px;height:105px;border-radius:50%;background:var(--lime);display:grid;place-items:center;text-align:center;transform:rotate(11deg);box-shadow:0 10px 26px rgba(25,81,59,.1)}
+    .round-stamp span{font-family:Manrope,sans-serif;font-size:11px;line-height:1.45;font-weight:800;letter-spacing:.04em;color:var(--ink)}
+    .mini-features{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#f9fbf7}
+    .feature-strip{display:grid;grid-template-columns:repeat(3,1fr);padding:26px 0}
+    .strip-item{display:flex;align-items:center;gap:16px;padding:2px 30px;justify-content:center;border-right:1px solid #dae5da}
+    .strip-item:first-child{padding-left:0}.strip-item:last-child{border-right:0;padding-right:0}
+    .strip-icon{width:44px;height:44px;flex-shrink:0;border-radius:15px;background:#e5f1e7;display:grid;place-items:center;color:#367a66}
+    .strip-icon svg{width:23px;height:23px}
+    .strip-item strong{font-size:13px;display:block;font-weight:800;line-height:1.45;color:#28483e}
+    .strip-item span{font-size:12px;color:#8a998e;line-height:1.4;display:block}
+    .section{padding:115px 0}
+    .section-head{max-width:700px;margin:0 auto 48px;text-align:center}
+    .section-head h2,.split-copy h2,.founder-content h2,.contact-copy h2{font-size:clamp(34px,4vw,53px);letter-spacing:-.065em;line-height:1.19;color:var(--ink);margin:15px 0 17px;font-weight:800}
+    .section-head p{font-size:15px;line-height:1.9;color:var(--muted);max-width:600px;margin:0 auto}
+    .approach-layout{display:grid;grid-template-columns:.93fr 1.07fr;gap:96px;align-items:center}
+    .approach-media{position:relative;padding:0 0 38px 0}
+    .approach-photo{aspect-ratio:.99;background:#dfede1 url('assets/recovery-illustration.svg') center/cover;border-radius:22px 160px 22px 22px;overflow:hidden}
+    .approach-photo img{height:100%;object-fit:cover;object-position:center 53%}
+    .approach-flag{position:absolute;right:-26px;bottom:0;background:var(--ink);color:#fff;padding:23px 27px;border-radius:17px;width:220px;box-shadow:var(--shadow)}
+    .approach-flag svg{width:26px;height:26px;color:var(--lime);margin-bottom:12px}
+    .approach-flag strong{display:block;line-height:1.35;font-weight:800;font-size:15px}
+    .approach-flag small{display:block;color:#bbd2c7;font-size:11px;margin-top:7px}
+    .split-copy h2{max-width:545px}
+    .split-copy>p{font-size:15px;color:#718079;line-height:1.9;margin-bottom:23px}
+    .check-list{display:grid;gap:22px;margin:28px 0 33px;padding:0;list-style:none}
+    .check-list li{display:flex;gap:16px;align-items:flex-start}
+    .check{display:grid;place-items:center;flex-shrink:0;width:25px;height:25px;border-radius:50%;background:#e4f0df;color:#367764;margin-top:2px}
+    .check svg{width:14px;height:14px}
+    .check-list strong{display:block;font-size:14px;font-weight:800;color:var(--ink)}
+    .check-list span{display:block;font-size:13px;color:#78877f;line-height:1.7;margin-top:3px}
+    .care{background:#f3f7f1}
+    .care-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .care-card{background:#fffefa;border:1px solid #e9eee5;padding:25px;border-radius:23px;min-height:342px;display:flex;flex-direction:column;box-shadow:0 12px 35px rgba(29,72,56,.035);transition:transform .2s,box-shadow .2s}
+    .care-card:hover{transform:translateY(-6px);box-shadow:0 20px 45px rgba(29,72,56,.08)}
+    .care-art{height:148px;display:flex;justify-content:center;align-items:center;border-radius:17px;margin-bottom:26px;overflow:hidden;position:relative}
+    .care-art--one{background:#e3efe2}.care-art--two{background:#f4e9dd}.care-art--three{background:#e4eaea}
+    .care-art:before,.care-art:after{content:'';position:absolute;border-radius:50%}
+    .care-art:before{width:170px;height:170px;background:rgba(255,255,255,.35);top:-94px;left:-40px}
+    .care-art:after{width:104px;height:104px;border:1px solid rgba(65,122,105,.16);bottom:-69px;right:22px}
+    .care-art svg{height:105px;width:105px;position:relative;z-index:1;color:#3e7868;stroke-width:1.65}
+    .care-art--two svg{color:#ab7e60}.care-art--three svg{color:#65817c}
+    .care-card .mini{font-size:10px;letter-spacing:.14em;font-weight:800;color:#71a088;text-transform:uppercase}
+    .care-card h3{font-size:21px;line-height:1.32;letter-spacing:-.045em;color:var(--ink);margin:9px 0 10px;font-weight:800}
+    .care-card p{font-size:13px;line-height:1.85;color:#7b8a80;margin:0}
+    .care-bottom{text-align:center;font-size:13px;color:#829087;margin-top:30px}
+    .care-bottom a{color:#356f5e;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+    .steps-wrap{display:grid;grid-template-columns:1.0fr 1.5fr;gap:65px;align-items:start}
+    .steps-intro h2{font-size:clamp(35px,3.9vw,50px);letter-spacing:-.065em;line-height:1.2;margin:17px 0 19px;color:var(--ink)}
+    .steps-intro p{color:#78867f;font-size:14px;line-height:1.9;max-width:380px}
+    .steps{display:grid;gap:16px}
+    .step{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:25px 27px;border:1px solid #e3ebe2;border-radius:18px;background:#fff;align-items:start}
+    .step-number{display:grid;place-items:center;height:55px;width:55px;border-radius:15px;color:var(--ink);background:#e5f2e4;font-family:Manrope,sans-serif;font-size:19px;font-weight:800}
+    .step h3{font-size:17px;letter-spacing:-.04em;margin:1px 0 7px;color:var(--ink);font-weight:800}
+    .step p{font-size:13px;line-height:1.8;margin:0;color:#819087}
+    .founder{background:#e9f1e8;position:relative;overflow:hidden}
+    .founder:before{content:'';position:absolute;top:-160px;right:-100px;width:550px;height:550px;border:1px solid #d2e3d2;border-radius:50%}
+    .founder-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:95px;align-items:center}
+    .founder-picture{position:relative;background:#d9e9de;border-radius:25px 145px 25px 25px;overflow:hidden;aspect-ratio:.9;max-width:455px}
+    .founder-picture img{height:100%;object-fit:cover;object-position:center top}
+    .founder-content{position:relative}
+    .founder-content h2{max-width:600px}
+    .founder-content p{font-size:15px;color:#64786d;line-height:1.9;max-width:555px}
+    .founder-meta{margin-top:27px;padding-top:24px;border-top:1px solid #cadaCA;display:flex;align-items:center;gap:14px}
+    .founder-meta .line{width:35px;height:1px;background:#709986}
+    .founder-meta strong{display:block;color:var(--ink);font-family:Manrope,sans-serif;font-size:17px;font-weight:800}
+    .founder-meta small{display:block;color:#7b9083;font-size:12px;margin-top:2px}
+    .promise{padding:70px 0;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+    .promise:after{content:'';position:absolute;right:-120px;top:-200px;width:450px;height:450px;border:1px solid rgba(255,255,255,.13);border-radius:50%}
+    .promise-inner{display:flex;align-items:center;justify-content:space-between;gap:50px}
+    .promise .eyebrow{color:#c7e8c2}
+    .promise h2{font-size:clamp(30px,3.6vw,45px);max-width:670px;letter-spacing:-.06em;line-height:1.28;margin:12px 0 0;color:white}
+    .promise h2 em{font-style:normal;color:var(--lime)}
+    .faq{background:#fffefa}
+    .faq-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:84px;align-items:start}
+    .faq-intro h2{font-size:clamp(35px,3.9vw,50px);letter-spacing:-.065em;line-height:1.2;margin:15px 0;color:var(--ink)}
+    .faq-intro p{color:#77877e;font-size:14px;line-height:1.85;max-width:310px}
+    .accordion{border-top:1px solid #e0e9df}
+    .accordion details{border-bottom:1px solid #e0e9df;padding:0 2px}
+    .accordion summary{display:flex;justify-content:space-between;align-items:center;gap:18px;cursor:pointer;list-style:none;font-family:Manrope,sans-serif;font-weight:800;font-size:15px;letter-spacing:-.025em;padding:23px 0;color:#2e5146}
+    .accordion summary::-webkit-details-marker{display:none}
+    .faq-plus{width:28px;height:28px;border:1px solid #d3e5d6;border-radius:50%;flex-shrink:0;position:relative}
+    .faq-plus:before,.faq-plus:after{content:'';background:#4f876d;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:3px}
+    .faq-plus:before{width:11px;height:2px}.faq-plus:after{height:11px;width:2px;transition:transform .2s}
+    .accordion details[open] .faq-plus:after{transform:translate(-50%,-50%) rotate(90deg)}
+    .accordion details p{color:#79887f;font-size:13px;line-height:1.9;padding:0 36px 23px 0;margin:0}
+    .contact{padding:95px 0;background:#e7f0e7}
+    .contact-layout{display:grid;grid-template-columns:.86fr 1.14fr;gap:90px;align-items:center}
+    .contact-copy h2{max-width:480px}
+    .contact-copy>p{max-width:455px;color:#74877b;font-size:15px;line-height:1.85}
+    .contact-points{display:grid;gap:13px;margin-top:29px}
+    .contact-points .point{display:flex;gap:12px;align-items:center;color:#426a58;font-size:13px;font-weight:800}
+    .contact-points svg{width:20px;height:20px;color:#659b78}
+    .contact-card{background:#fffefa;padding:36px;border-radius:25px;border:1px solid #e8eee5;box-shadow:0 20px 55px rgba(43,84,63,.08)}
+    .contact-card h3{font-size:21px;letter-spacing:-.05em;color:var(--ink);margin:0 0 4px}
+    .contact-card>.sub{font-size:12px;color:#8c978c;margin:0 0 25px}
+    form{display:grid;gap:16px}
+    .enquiry-fields{display:grid;gap:16px;min-width:0;border:0;padding:0;margin:0}
+    .enquiry-fields:disabled{opacity:.65;pointer-events:none}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    label.field{display:block}
+    .field span{font-size:11px;display:block;margin-bottom:7px;font-weight:800;color:#435f50}
+    .field input,.field select,.field textarea{width:100%;background:#fbfcf9;border:1px solid #dee9de;border-radius:10px;padding:12px 13px;outline:none;color:var(--ink-900);font-size:13px;transition:border-color .2s,box-shadow .2s}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#77ad91;box-shadow:0 0 0 3px #e3f2e5}
+    .field input::placeholder,.field textarea::placeholder{color:#adb8ae}
+    .field textarea{resize:vertical;min-height:92px}
+    .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B8778' stroke-width='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 14px center;background-repeat:no-repeat;padding-right:36px}
+    .submit-row{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:2px}
+    .submit-row small{color:#879587;font-size:11px;line-height:1.55;max-width:230px}
+    .form-status{font-size:12px;color:#3d6954;line-height:1.7;margin:0;min-height:0}
+    .footer{background:var(--ink-900);color:#b2c9bb;padding:65px 0 25px}
+    .footer-main{display:flex;justify-content:space-between;gap:40px;padding-bottom:50px}
+    .footer .brand{background:var(--paper);padding:2px 10px;border-radius:12px}
+    .footer-about{max-width:350px}
+    .footer-about p{color:#abc4b5;font-size:13px;line-height:1.8;margin:22px 0 0}
+    .footer-nav{display:flex;gap:85px}
+    .footer-column h3{font-size:13px;letter-spacing:.02em;color:#fff;margin:0 0 18px}
+    .footer-column a{display:block;color:#b3cabd;font-size:13px;margin-bottom:11px}
+    .footer-column a:hover{color:#fff}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.13);padding-top:22px;font-size:11px;color:#8fac9d}
+    .footer-bottom span{line-height:1.55}
+    .reveal{opacity:1;transform:none}
+    @media (prefers-reduced-motion:no-preference){.can-animate .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.can-animate .reveal.visible{opacity:1;transform:none}}
+    @media(max-width:1080px){.nav-links{gap:18px}.hero-layout{gap:32px}.hero-gallery{min-height:500px}.hero-visual{height:480px}.approach-layout{gap:60px}.founder-layout{gap:60px}.contact-layout{gap:45px}.faq-layout{gap:45px}.round-stamp{right:-12px}}
+    @media(max-width:830px){
+      .container{width:min(var(--wide),calc(100% - 40px))}.nav{min-height:76px}.mobile-toggle{display:grid;place-items:center;margin-left:auto}.nav>.btn{display:none}
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fffefa;box-shadow:0 20px 35px rgba(20,52,43,.08);padding:18px 25px 25px;flex-direction:column;align-items:stretch;gap:2px;border-bottom:1px solid #e5eee3}
+      .nav-links.is-open{display:flex}.nav-links a{padding:12px 0;font-size:14px}.nav-links .mobile-contact{display:block}
+      .hero{padding:55px 0 75px}.hero-layout{grid-template-columns:1fr;gap:50px}.hero-copy{max-width:650px}.hero-gallery{width:min(600px,calc(100% - 15px));justify-self:center;min-height:535px}.hero-visual{height:520px}.hero-description{font-size:16px}
+      .approach-layout,.founder-layout,.contact-layout{grid-template-columns:1fr;gap:50px}.approach-media{max-width:520px;margin-inline:auto;width:100%}.approach-flag{right:-5px}.founder-picture{width:min(100%,430px);justify-self:center}.steps-wrap,.faq-layout{grid-template-columns:1fr;gap:32px}.steps-intro p{max-width:600px}
+      .care-cards{gap:13px}.care-card{padding:17px;min-height:350px}.care-card h3{font-size:18px}.care-art{height:120px}.care-art svg{width:82px;height:82px}.section{padding:80px 0}
+      .feature-strip{gap:0}.strip-item{padding:0 14px;gap:10px}.strip-icon{width:40px;height:40px}.strip-item strong{font-size:11px}.strip-item span{font-size:10px}
+      .footer-nav{gap:40px}.contact-card{max-width:680px;width:100%}
+    }
+    @media(max-width:590px){
+      .topline{font-size:9px;letter-spacing:.11em;padding:8px 10px}.container{width:calc(100% - 34px)}.brand{width:min(180px,60vw)}.nav{min-height:71px}
+      .hero{padding:45px 0 48px}.eyebrow{font-size:10px;letter-spacing:.12em}h1{font-size:clamp(42px,11vw,59px);margin:22px 0 21px}.hero-description{font-size:14px;line-height:1.85;margin-bottom:25px}.hero-actions{gap:10px}.btn{padding:14px 19px;font-size:12px}.hero-note{margin-top:24px;font-size:11px}
+      .hero-layout{gap:35px}.hero-gallery{width:calc(100% - 23px);min-height:0;padding:0 5px 28px 0}.hero-visual{height:420px;border-radius:180px 180px 28px 28px}.hero-ring{right:-14px;top:-14px}.floating-info{width:198px;padding:12px 11px;left:-12px;bottom:-1px}.floating-info .round-icon{width:42px;height:42px}.floating-info strong{font-size:11px}.floating-info small{font-size:10px}.round-stamp{width:78px;height:78px;right:-19px;top:55px}.round-stamp span{font-size:9px}
+      .feature-strip{grid-template-columns:1fr;gap:0;padding:5px 0}.strip-item{border-right:0;border-bottom:1px solid #e1e9de;justify-content:flex-start;padding:14px 0}.strip-item:last-child{border:0}.strip-icon{width:39px;height:39px}.strip-item strong{font-size:12px}.strip-item span{font-size:11px}
+      .section{padding:70px 0}.section-head{margin-bottom:32px}.section-head h2,.split-copy h2,.founder-content h2,.contact-copy h2{font-size:clamp(32px,9vw,42px)}.section-head p{font-size:13px}.approach-layout,.founder-layout,.contact-layout{gap:38px}.approach-media{padding-bottom:26px}.approach-photo{aspect-ratio:1.05}.approach-flag{width:190px;padding:17px 20px}.approach-flag strong{font-size:13px}.approach-flag small{font-size:10px}
+      .care-cards{grid-template-columns:1fr;gap:14px}.care-card{min-height:0;padding:20px}.care-art{height:155px;margin-bottom:20px}.care-art svg{width:110px;height:110px}.care-card h3{font-size:21px}.care-bottom{font-size:12px}.steps-wrap{gap:22px}.steps-intro h2,.faq-intro h2{font-size:37px}.step{grid-template-columns:49px 1fr;padding:19px;gap:13px}.step-number{width:44px;height:44px;font-size:15px}.step h3{font-size:15px}.step p{font-size:12px}
+      .founder-picture{aspect-ratio:.98;width:100%}.founder-content p{font-size:13px}.promise{padding:59px 0}.promise-inner{flex-direction:column;align-items:flex-start;gap:24px}.promise h2{font-size:34px}.accordion summary{font-size:14px;line-height:1.5;padding:20px 0}.faq-layout{gap:20px}
+      .contact{padding:65px 0}.contact-copy>p{font-size:13px}.contact-card{padding:23px 20px}.form-row{grid-template-columns:1fr;gap:15px}.footer{padding:52px 0 22px}.footer-main{flex-direction:column;gap:35px}.footer-nav{gap:45px}.footer-bottom{flex-direction:column;gap:10px}
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline">REHABILITATION BUILT AROUND <span>YOU, NOT JUST YOUR SYMPTOMS</span></div>
+<header class="header">
+  <nav class="nav container" aria-label="Primary navigation">
+    <a class="brand" href="#top" aria-label="The Neural League — home">
+      <img src="assets/tnl-logo.png" width="720" height="240" alt="The Neural League" />
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#approach">Our Approach</a><a href="#care">What We Help With</a><a href="#process">How It Works</a><a href="#founder">Meet the Founder</a><a href="#faq">FAQs</a>
+      <a href="#contact" class="mobile-contact">Contact Us ↗</a>
+    </div>
+    <a class="btn btn-primary" href="#contact">Book a Consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <button class="mobile-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero-layout">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="dot"></span> A MORE PERSONAL PATH TO RECOVERY</div>
+        <h1 id="hero-title">Move with less pain. Live with <em>more freedom.</em></h1>
+        <p class="hero-description">Thoughtful physiotherapy and personalised rehabilitation to help you move comfortably, rebuild strength, and get back to what matters most.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Start Your Recovery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn btn-secondary" href="#approach">Explore Our Approach <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+        <div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Individual attention. Progress at your pace.</div>
+      </div>
+      <div class="hero-gallery reveal">
+        <div class="hero-ring" aria-hidden="true"></div>
+        <div class="hero-visual">
+          <img src="https://images.pexels.com/photos/20860593/pexels-photo-20860593.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Physiotherapist guiding a patient through an exercise" loading="eager" onerror="this.style.display='none'" />
+        </div>
+        <div class="round-stamp" aria-hidden="true"><span>BETTER<br/>MOVEMENT<br/>BEGINS HERE</span></div>
+        <div class="floating-info"><div class="round-icon"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></div><div><strong>Care with purpose</strong><small>Made personal, every step.</small></div></div>
+      </div>
+    </div>
+  </section>
+  <div class="mini-features" aria-label="Our care principles"><div class="container feature-strip">
+    <div class="strip-item"><div class="strip-icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><div><strong>Personalised Approach</strong><span>Care shaped around your goals</span></div></div>
+    <div class="strip-item"><div class="strip-icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 12 5-5 4 4 7-7 2 2-9 9-4-4-3 3"/><path d="M3 21h18"/></svg></div><div><strong>Progress-Focused Plans</strong><span>Built around meaningful movement</span></div></div>
+    <div class="strip-item"><div class="strip-icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7c0 5.3 7 11 7 11s7-5.7 7-11a7 7 0 0 0-7-7Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><strong>Support That Feels Human</strong><span>Space to listen and understand</span></div></div>
+  </div></div>
+  <section class="section" id="approach" aria-labelledby="approach-title">
+    <div class="container approach-layout">
+      <div class="approach-media reveal">
+        <div class="approach-photo"><img src="assets/guided-leg-stretch.jpg" alt="Dr. Raksha Mewada guiding a seated patient through a leg stretch" loading="lazy" onerror="this.style.display='none'" /></div>
+        <div class="approach-flag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg><strong>Understand first.<br/>Move forward together.</strong><small>Better care starts with listening.</small></div>
+      </div>
+      <div class="split-copy reveal">
+        <div class="eyebrow"><span class="dot"></span> THE NEURAL LEAGUE APPROACH</div>
+        <h2 id="approach-title">Recovery is not one-size-fits-all. Your care shouldn’t be either.</h2>
+        <p>Every person moves differently, experiences pain differently, and has different goals. We believe effective rehabilitation starts by understanding your story — not just the symptom that brought you in.</p>
+        <ul class="check-list">
+          <li><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></div><div><strong>Start with understanding</strong><span>A thoughtful assessment of your needs, movement and goals.</span></div></li>
+          <li><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></div><div><strong>Build a plan that fits</strong><span>Guided exercises and rehabilitation tailored to your situation.</span></div></li>
+          <li><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></div><div><strong>Focus on life beyond pain</strong><span>Work toward lasting strength, confidence and everyday function.</span></div></li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Talk About Your Goals <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section class="section care" id="care" aria-labelledby="care-title">
+    <div class="container">
+      <div class="section-head reveal"><div class="eyebrow"><span class="dot"></span> AREAS OF CARE</div><h2 id="care-title">Helping you feel more like yourself again.</h2><p>Whether you're managing discomfort, healing after an injury, or trying to move with more confidence, your recovery deserves a considered approach.</p></div>
+      <div class="care-cards">
+        <article class="care-card reveal"><div class="care-art care-art--one" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M57 11c-9 11-9 22 0 33s9 22 0 33-9 23 0 33M66 11c9 11 9 22 0 33s-9 22 0 33 9 23 0 33"/><path d="M44 25 79 25M43 46h37M43 68h37M44 90h35"/><circle cx="61" cy="57" r="47" stroke-dasharray="5 9" opacity=".4"/></svg></div><div class="mini">01 / MOVE MORE COMFORTABLY</div><h3>Back, Neck &amp; Joint Pain</h3><p>Guidance to address pain, stiffness and everyday movement challenges with a plan built around you.</p></article>
+        <article class="care-card reveal"><div class="care-art care-art--two" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 79 43 55l17 15 35-39M76 31h19v19"/><path d="M19 95h82"/><circle cx="35" cy="36" r="10" opacity=".56"/><path d="m31 21 3-8m-19 24-8 2m22 12-3 8" opacity=".56"/></svg></div><div class="mini">02 / COME BACK STRONGER</div><h3>Injury &amp; Post-Surgery Rehab</h3><p>Step-by-step support for rebuilding mobility, strength and confidence through the recovery process.</p></article>
+        <article class="care-card reveal"><div class="care-art care-art--three" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="63" cy="20" r="10"/><path d="m63 32-6 26 15 14m-11-25 23-6 12 12M58 59 35 75l-9 25m46-28 1 29m-50 0h22m19 0h23"/><path d="M15 21q16-13 33-10M14 38l8-6m77 51 7-7" opacity=".55"/></svg></div><div class="mini">03 / REGAIN YOUR RHYTHM</div><h3>Mobility &amp; Functional Rehab</h3><p>Individualised movement work designed to support balance, daily activities and physical independence.</p></article>
+      </div>
+      <p class="care-bottom">Not sure where to begin? <a href="#contact">Tell us what you're experiencing →</a></p>
+    </div>
+  </section>
+  <section class="section" id="process" aria-labelledby="process-title"><div class="container steps-wrap">
+    <div class="steps-intro reveal"><div class="eyebrow"><span class="dot"></span> YOUR RECOVERY JOURNEY</div><h2 id="process-title">A clearer path to feeling better.</h2><p>No overwhelming promises or complicated process. Just thoughtful, individualised care with your goals at the centre.</p><a class="btn btn-secondary" href="#contact" style="margin-top:15px">Take the First Step <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-number">01</div><div><h3>Let's understand your needs</h3><p>Share your symptoms, medical history and what you'd love to get back to doing. The first step is being heard.</p></div></div>
+      <div class="step reveal"><div class="step-number">02</div><div><h3>Make your recovery plan</h3><p>After an appropriate assessment, we can discuss suitable rehabilitation goals and the next steps in your care.</p></div></div>
+      <div class="step reveal"><div class="step-number">03</div><div><h3>Move forward, one step at a time</h3><p>Follow a guided approach, revisit progress and adapt your plan as your abilities and needs evolve.</p></div></div>
+    </div>
+  </div></section>
+  <section class="section founder" id="founder" aria-labelledby="founder-title"><div class="container founder-layout">
+    <div class="founder-picture reveal"><img id="founderPhoto" src="assets/founder.jpg" alt="Dr. Raksha Mewada seated with a tablet and stethoscope" loading="lazy" /></div>
+    <div class="founder-content reveal"><div class="eyebrow"><span class="dot"></span> THE PERSON BEHIND THE PURPOSE</div><h2 id="founder-title">Meet the founder of The Neural League.</h2><p>We believe rehabilitation should feel personal, approachable and centred around what matters to you. The Neural League was created with that belief at its heart.</p><div class="founder-meta"><span class="line"></span><div><strong>Dr. Raksha Mewada</strong><small>Neurophysiotherapist</small></div></div></div>
+  </div></section>
+  <section class="promise" aria-label="Our philosophy"><div class="container promise-inner"><div><div class="eyebrow">OUR PHILOSOPHY</div><h2>Not just getting back to where you were. <em>Moving toward what’s next.</em></h2></div><a class="btn btn-light" href="#contact">Let's Get Moving <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></section>
+  <section class="section faq" id="faq" aria-labelledby="faq-title"><div class="container faq-layout"><div class="faq-intro reveal"><div class="eyebrow"><span class="dot"></span> GOOD TO KNOW</div><h2 id="faq-title">A few common questions.</h2><p>New to physiotherapy or rehabilitation? Here are a few helpful starting points.</p></div><div class="accordion reveal">
+    <details><summary>What happens during a first consultation?<span class="faq-plus" aria-hidden="true"></span></summary><p>A first visit typically includes a conversation about your symptoms, health history and goals, followed by an appropriate physical assessment. The exact format depends on the service offered and your needs.</p></details>
+    <details><summary>Do I need to have an injury to see a physiotherapist?<span class="faq-plus" aria-hidden="true"></span></summary><p>Not necessarily. Physiotherapy may also be helpful when pain, stiffness, reduced mobility, or movement limitations affect your work, exercise or daily activities.</p></details>
+    <details><summary>How long does rehabilitation take?<span class="faq-plus" aria-hidden="true"></span></summary><p>Recovery timelines vary depending on your condition, medical history, goals and response to rehabilitation. A suitable plan can be discussed after an assessment.</p></details>
+    <details><summary>How can I enquire about an appointment?<span class="faq-plus" aria-hidden="true"></span></summary><p>Send an enquiry using the form below. Your appointment is confirmed only after you hear back from us.</p></details>
+  </div></div></section>
+  <section class="contact" id="contact" aria-labelledby="contact-title"><div class="container contact-layout">
+    <div class="contact-copy reveal"><div class="eyebrow"><span class="dot"></span> LET'S BEGIN</div><h2 id="contact-title">Your next chapter of movement starts here.</h2><p>Tell us a little about what you're going through. We can discuss what you're looking for and whether our approach may be a fit for you.</p><div class="contact-points"><div class="point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Start with a simple enquiry</div><div class="point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s8-4 8-11V5l-8-3-8 3v5c0 7 8 11 8 11Z"/></svg>Respectful, individual attention</div><div class="point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>Progress at your pace</div></div></div>
+    <div class="contact-card reveal"><h3>Enquire about a consultation</h3><p class="sub">We’ll use your contact details to respond to your enquiry.</p>
+      <form id="contactForm" method="post" action="/api/enquiry">
+        <p id="formStatus" class="form-status" role="status" aria-live="polite">Online enquiries are currently unavailable. Please try again later.</p>
+        <fieldset class="enquiry-fields" disabled>
+        <div class="form-row"><label class="field"><span>Your name *</span><input id="visitorName" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required maxlength="100" /></label><label class="field"><span>Email address *</span><input id="visitorEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="150" /></label></div>
+        <div class="form-row"><label class="field"><span>Phone number (optional)</span><input id="visitorPhone" name="phone" type="tel" placeholder="Your contact number" autocomplete="tel" maxlength="25" /></label><label class="field"><span>What do you need help with?</span><select id="visitorConcern" name="concern"><option value="General enquiry">Choose an option</option><option>Back, neck or joint pain</option><option>Injury rehabilitation</option><option>Post-surgery rehabilitation</option><option>Movement & mobility support</option><option>Something else</option></select></label></div>
+        <label class="field"><span>Tell us a little more (optional)</span><textarea id="visitorMessage" name="message" placeholder="Your goals or preferred time for a call..." maxlength="1200"></textarea></label>
+        <div class="submit-row"><button class="btn btn-primary" type="submit">Send Enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><small>The Neural League will store your enquiry in Google Sheets to follow up with you. Please leave out sensitive medical information.</small></div>
+        </fieldset>
+      </form>
+    </div>
+  </div></section>
+</main>
+<footer class="footer"><div class="container"><div class="footer-main"><div class="footer-about"><a class="brand" href="#top" aria-label="The Neural League home"><img src="assets/tnl-logo.png" width="720" height="240" alt="The Neural League" /></a><p>Care with purpose. Recovery with perspective. Helping people move towards more comfortable, confident lives.</p></div><div class="footer-nav"><div class="footer-column"><h3>Explore</h3><a href="#approach">Our Approach</a><a href="#care">Areas of Care</a><a href="#process">How It Works</a><a href="#founder">Our Founder</a></div><div class="footer-column"><h3>Get in Touch</h3><a href="#contact">Consultation Enquiry</a><a href="#faq">Frequently Asked Questions</a></div></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> The Neural League. All rights reserved.</span><span>Information on this website is general and does not replace individual medical advice.</span></div></div></footer>
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  });
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navLinks.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded','false');
+    menuToggle.setAttribute('aria-label','Open navigation');
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+
+  const form = document.getElementById('contactForm');
+  const feedback = document.getElementById('formStatus');
+  const submitButton = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submitButton.disabled || !form.reportValidity()) return;
+    if (location.protocol === 'file:') {
+      feedback.textContent = 'Please open the website through its web server to send an enquiry.';
+      return;
+    }
+    submitButton.disabled = true;
+    feedback.textContent = 'Sending your enquiry…';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        redirect: 'error'
+      });
+      if (response.status === 400) {
+        feedback.textContent = 'Please check your name, email address and other details.';
+      } else if (response.ok && (await response.json()).sent === true) {
+        form.reset();
+        feedback.textContent = 'Thank you. Your enquiry has been received.';
+      } else {
+        feedback.textContent = 'We couldn’t confirm your enquiry. Please try again later.';
+      }
+    } catch {
+      feedback.textContent = 'We couldn’t confirm delivery. Please check your connection.';
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.body.classList.add('can-animate');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {if (entry.isIntersecting){entry.target.classList.add('visible'); observer.unobserve(entry.target);}});
+    }, {threshold:.08,rootMargin:'0px 0px 70px 0px'});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  }
+</script>
+</body>
+</html>
