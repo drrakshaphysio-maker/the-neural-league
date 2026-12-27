@@ -93,7 +93,7 @@ class Handler(BaseHTTPRequestHandler):
             content = content.replace(b'<fieldset class="enquiry-fields" disabled>', b'<fieldset class="enquiry-fields">')
             content = content.replace(b'Online enquiries are currently unavailable. Please try again later.', b'')
         if gmail_password and file.name == 'index.html':
-            content = content.replace(b'The Neural League will store your enquiry in Google Sheets to follow up with you.',
+            content = content.replace(b'The Neural League will use your details to follow up with you.',
                                       b'Your details will be emailed to The Neural League.')
         return self.reply(200, content, mimetypes.guess_type(file.name)[0])
 
