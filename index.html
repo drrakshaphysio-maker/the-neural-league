@@ -321,7 +321,7 @@
         <div class="form-row"><label class="field"><span>Your name *</span><input id="visitorName" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required maxlength="100" /></label><label class="field"><span>Email address *</span><input id="visitorEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="150" /></label></div>
         <div class="form-row"><label class="field"><span>Phone number (optional)</span><input id="visitorPhone" name="phone" type="tel" placeholder="Your contact number" autocomplete="tel" maxlength="25" /></label><label class="field"><span>What do you need help with?</span><select id="visitorConcern" name="concern"><option value="General enquiry">Choose an option</option><option>Back, neck or joint pain</option><option>Injury rehabilitation</option><option>Post-surgery rehabilitation</option><option>Movement & mobility support</option><option>Something else</option></select></label></div>
         <label class="field"><span>Tell us a little more (optional)</span><textarea id="visitorMessage" name="message" placeholder="Your goals or preferred time for a call..." maxlength="1200"></textarea></label>
-        <div class="submit-row"><button class="btn btn-primary" type="submit">Send Enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><small>The Neural League will store your enquiry in Google Sheets to follow up with you. Please leave out sensitive medical information.</small></div>
+        <div class="submit-row"><button class="btn btn-primary" type="submit">Send Enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><small>The Neural League will use your details to follow up with you. Please leave out sensitive medical information.</small></div>
         </fieldset>
       </form>
     </div>
@@ -367,7 +367,9 @@
         feedback.textContent = 'Please check your name, email address and other details.';
       } else if (response.ok && (await response.json()).sent === true) {
         form.reset();
-        feedback.textContent = 'Thank you. Your enquiry has been received.';
+        feedback.textContent = 'Done.';
+        form.querySelector('fieldset').disabled = true;
+        return;
       } else {
         feedback.textContent = 'We couldn’t confirm your enquiry. Please try again later.';
       }
